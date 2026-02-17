@@ -1,0 +1,149 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f6f9;
+    color: #333;
+}
+
+/* Header */
+header {
+    background: #1f3c88;
+    color: white;
+    padding: 15px 0;
+}
+
+.header-content {
+    width: 90%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.header-content img {
+    width: 45px;
+}
+
+header h1 {
+    font-size: 22px;
+    margin: 0;
+}
+
+/* Main */
+main {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.card {
+    background: white;
+    width: 480px;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.card h2 {
+    margin-top: 0;
+    color: #1f3c88;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+label {
+    font-weight: 600;
+    margin-top: 15px;
+    display: block;
+}
+
+input, select, button {
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px;
+    font-size: 14px;
+}
+
+input, select {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Buttons */
+.primary-btn {
+    background: #1f3c88;
+    color: white;
+    margin-top: 15px;
+}
+
+.success-btn {
+    background: #2e7d32;
+    color: white;
+    margin-top: 15px;
+}
+
+.danger-btn {
+    background: #c62828;
+    color: white;
+    margin-top: 10px;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Divider */
+.divider {
+    text-align: center;
+    margin: 20px 0;
+    font-weight: bold;
+    color: #999;
+}
+
+/* Result */
+.result {
+    margin-top: 25px;
+    padding: 15px;
+    background: #f1f5ff;
+    border-left: 4px solid #1f3c88;
+    border-radius: 5px;
+}
+
+#status {
+    margin-top: 10px;
+    font-weight: 600;
+    color: #555;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    margin-top: 50px;
+    padding: 15px;
+    font-size: 13px;
+    color: #666;
+}
+.warning {
+    margin-top: 15px;
+    padding: 10px;
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    color: #856404;
+    border-radius: 5px;
+    font-size: 14px;
+}

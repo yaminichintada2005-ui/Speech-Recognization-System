@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Speech Recognition System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <img src="/static/images/mic.png" alt="Mic">
+        <h1>Speech Recognition System</h1>
+    </div>
+</header>
+
+<main>
+    <section class="card">
+        <h2>🎙️ Speech to Text Converter</h2>
+        <p class="subtitle">
+            Convert spoken language into text using Artificial Intelligence
+        </p>
+
+        <!-- Language -->
+        <label>Choose Language</label>
+        <select id="language">
+            <option value="english">English</option>
+            <option value="hindi">Hindi</option>
+            <option value="telugu">Telugu</option>
+        </select>
+
+        <!-- Upload -->
+        <form method="POST" enctype="multipart/form-data">
+            <label>Upload Audio File (.wav / .mp3)</label>
+            <input type="file" name="audio" accept=".wav,.mp3">
+
+            <input type="hidden" name="language" value="english">
+            <button class="primary-btn" type="submit">
+                Transcribe Uploaded Audio
+            </button>
+        </form>
+
+        <div class="divider">OR</div>
+
+        <!-- Record -->
+        <button id="recordBtn" class="success-btn">🎤 Start Recording</button>
+        <button id="stopBtn" class="danger-btn" disabled>⏹️ Stop Recording</button>
+
+        <p id="status"></p>
+
+        <section class="card">
+
+    <!-- form, buttons, etc -->
+
+    {% if output %}
+    <div class="result">
+        <h3>Transcribed Text</h3>
+        <p>{{ output }}</p>
+    </div>
+    {% endif %}
+
+    {% if warning %}
+    <div class="warning">
+        {{ warning }}
+    </div>
+    {% endif %}
+
+</section>
+
+    </section>
+</main>
+
+<footer>
+    <p>
+        © 2025 Speech Recognition System | Academic Project
+    </p>
+</footer>
+
+<script>
+let mediaRecorder;
+let audioChunks = [];
+
+const recordBtn = document.getElementById("recordBtn");
+const stopBtn = document.getElementById("stopBtn");
+const statusText = document.getElementById("status");
+
+recordBtn.onclick = async () => {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    mediaRecorder = new MediaRecorder(stream);
+    mediaRecorder.start();
+
+    audioChunks = [];
+    statusText.innerText = "Recording... Please speak clearly.";
+
+    mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+
+    recordBtn.disabled = true;
+    stopBtn.disabled = false;
+};
+
+stopBtn.onclick = () => {
+    mediaRecorder.stop();
+    statusText.innerText = "Processing audio...";
+
+    mediaRecorder.onstop = async () => {
+        const audioBlob = new Blob(audioChunks, { type: "audio/wav" });
+        const formData = new FormData();
+        formData.append("audio", audioBlob, "recorded.wav");
+        formData.append("language", document.getElementById("language").value);
+
+        await fetch("/record", {
+            method: "POST",
+            body: formData
+        });
+
+        location.reload();
+    };
+
+    recordBtn.disabled = false;
+    stopBtn.disabled = true;
+};
+</script>
+
+</body>
+</html>
